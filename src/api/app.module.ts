@@ -8,6 +8,10 @@ import { JwtModule } from '@nestjs/jwt';
 import { BookModule } from './book/book.module';
 import { HistoryModule } from './history/history.module';
 import { ConfigModule } from '@nestjs/config';
+import { Book } from 'src/core/entity/book.entity';
+import { User } from 'src/core/entity/user.entity';
+import { History } from 'src/core/entity/history-book.entity';
+import { Borrow } from 'src/core/entity/borrow.entity';
 
 
 @Module({
@@ -17,9 +21,10 @@ import { ConfigModule } from '@nestjs/config';
     }),
     TypeOrmModule.forRoot({
       type:'postgres',
-      url:String(config.db_url),
+      url:String(process.env.DB_URL),
       synchronize:true,
       autoLoadEntities:true,
+      entities:[Book,User,History,Borrow]
   
     }),
     JwtModule.register({

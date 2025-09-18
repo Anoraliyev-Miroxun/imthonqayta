@@ -25,7 +25,7 @@ export class AdminController {
     summary: 'generete new token',
   })
   @Post('token')
-  newToken(@CookieGetter('adminToken') token: string) {
+  newToken(@CookieGetter('userToken' as string) token: string) {
     return this.authService.newToken(this.UserService.getRepo, token);
   }
 
@@ -35,13 +35,13 @@ export class AdminController {
   })
   @Post('signout')
   signOut(
-    @CookieGetter('adminToken') token: string,@Res({ passthrough: true }) res: Response,
+    @CookieGetter('userToken') token: string,@Res({ passthrough: true }) res: Response,
   ) {
     return this.authService.signOut(
       this.UserService.getRepo,
       token,
       res,
-      'adminToken',
+      'userToken',
     );
   }
 
@@ -62,7 +62,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN)
-  @Post()
+  @Post("createA")
   @ApiBearerAuth()
   create(@Body() createUserDto: CreateUserDto) {
     return this.UserService.createUser(createUserDto, Roles.ADMIN);
@@ -73,7 +73,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN)
-  @Get()
+  @Get("getA")
   @ApiBearerAuth()
   findAll() {
     return this.UserService.findAll({ where: { role: Roles.ADMIN } });
@@ -95,7 +95,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN, "ID")
-  @Patch(":id")
+  @Patch("patchA:id")
   @ApiBearerAuth()
   update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.UserService.updateUser(+id, updateUserDto, Roles.ADMIN);
@@ -107,7 +107,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN)
-  @Delete(":id")
+  @Delete("deleteA/:id")
   @ApiBearerAuth()
   remove(@Param('id') id: string) {
     return this.UserService.delete(+id);
@@ -123,7 +123,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN)
-  @Post()
+  @Post("kutubxonachi")
   @ApiBearerAuth()
   createKutubxonachi(@Body() createUserDto: CreateUserDto) {
     return this.UserService.createUser(createUserDto, Roles.KUTUBXONACHI);
@@ -134,7 +134,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN)
-  @Get()
+  @Get("kutubxonachi")
   @ApiBearerAuth()
   findAllKutubxonachi() {
     return this.UserService.findAll({ where: { role: Roles.KUTUBXONACHI } });
@@ -145,7 +145,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, "ID")
-  @Get(":id")
+  @Get("kutubxonachi/:id")
   @ApiBearerAuth()
   findOneKutubxonachi(@Param('id') id: string) {
     return this.UserService.byIdGet(+id, { where: { role: Roles.KUTUBXONACHI } });
@@ -156,7 +156,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, "ID")
-  @Patch(":id")
+  @Patch("kutubxonachi/:id")
   @ApiBearerAuth()
   updateKutubxonachi(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.UserService.updateUser(+id, updateUserDto, Roles.KUTUBXONACHI);
@@ -167,7 +167,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN)
-  @Delete(":id")
+  @Delete("kutubxonachi/:id")
   @ApiBearerAuth()
   removeKutubxonachi(@Param('id') id: string) {
     return this.UserService.delete(+id);
@@ -181,7 +181,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'oqvchi registratsiyadan otish',
   })
-  @Post()
+  @Post("oquvchi")
   createOquvchi(@Body() createUserDto: CreateUserDto) {
     return this.UserService.createUser(createUserDto, Roles.OQUVCHI);
   }
@@ -191,7 +191,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, Roles.KUTUBXONACHI)
-  @Get()
+  @Get("oquvchi")
   @ApiBearerAuth()
   findAllOquvchi() {
     return this.UserService.findAll({ where: { role: Roles.KUTUBXONACHI } });
@@ -202,7 +202,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, Roles.KUTUBXONACHI, "ID")
-  @Get(":id")
+  @Get("oquvchi/:id")
   @ApiBearerAuth()
   findOneOquvchi(@Param('id') id: string) {
     return this.UserService.byIdGet(+id, { where: { role: Roles.OQUVCHI } });
@@ -214,7 +214,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, Roles.KUTUBXONACHI, "ID")
-  @Patch(":id")
+  @Patch("oquvchi/:id")
   @ApiBearerAuth()
   updateOquvchi(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.UserService.updateUser(+id, updateUserDto, Roles.OQUVCHI);
@@ -225,7 +225,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN)
-  @Delete(":id")
+  @Delete("oquvchi/:id")
   @ApiBearerAuth()
   removeOquvchi(@Param('id') id: string) {
     return this.UserService.delete(+id);
@@ -239,7 +239,7 @@ export class AdminController {
   })
   @UseGuards(AuthGuard, RolesGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, Roles.KUTUBXONACHI, "ID")
-  @Get(":id")
+  @Get("getborrow:id")
   @ApiBearerAuth()
   getBorrowByOquvchi(@Param('id') id: string) {
     return this.UserService.byIdGet(+id, { relations: { borrow: true } });

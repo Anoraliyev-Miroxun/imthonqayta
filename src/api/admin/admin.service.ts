@@ -60,7 +60,7 @@ export class UserService extends BaseService<CreateUserDto, UpdateUserDto, User>
     };
     const accessToken = await this.tokenService.accessToken(payload);
     const refreshToken = await this.tokenService.refreshToken(payload);
-    await this.tokenService.writeCookie(res, 'adminToken', refreshToken, 30);
+    await this.tokenService.writeCookie(res, 'userToken', refreshToken, 30);
     return getSuccess({ token: accessToken });
   }
 
