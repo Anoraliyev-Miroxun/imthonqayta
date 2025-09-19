@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
 import { HistoryService } from './history.service';
 import { AuthGuard } from 'src/common/guard/auth-guard';
-import { RolesGuard } from 'src/common/guard/role-guard';
+import { RoleGuard } from 'src/common/guard/role-guard';
 import { AsseccRole } from 'src/common/decorator/role-decorator';
 import { Roles } from 'src/common/enum/user-role';
 import { ApiBearerAuth } from '@nestjs/swagger';
@@ -12,7 +12,7 @@ export class HistoryController {
 
 
 
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.ADMIN, Roles.SUPERADMIN, Roles.KUTUBXONACHI)
   @Get()
   @ApiBearerAuth()
@@ -20,7 +20,7 @@ export class HistoryController {
     return this.historyService.findAll();
   }
 
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.ADMIN, Roles.SUPERADMIN, Roles.KUTUBXONACHI,"ID")
   @Get(":id")
   @ApiBearerAuth()

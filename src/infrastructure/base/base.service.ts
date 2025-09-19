@@ -23,6 +23,7 @@ export class BaseService<CreateDto, UpdateDto, Entity> {
     }
 
     async findAll(options?:IFindOptions<Entity>):Promise<ISuccess> {
+        
         const data=(await this.repo.find({...options}))as Entity[]
         return getSuccess(data)
     }

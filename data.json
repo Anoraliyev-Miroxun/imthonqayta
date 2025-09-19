@@ -1,2 +1,194 @@
-// superadmin
-// eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IlNVUEVSQURNSU4iLCJpYXQiOjE3NTgyMTY3NDAsImV4cCI6MTc1ODMwMzE0MH0.49pgLfvcsVsCXKv9YoLhmChknlfw4ePCDYY8Qm_ICVI
+
+
+
+
+superadmin
+// eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IlNVUEVSQURNSU4iLCJpYXQiOjE3NTgyNTg2MzQsImV4cCI6MTc1ODM0NTAzNH0.oHgU1vl44szI0np4rkEKiL2NTB4EnMOBympG8WbLk3M
+
+// admin
+eshmat1@gmail.com
+// eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU4MjUwOTM2LCJleHAiOjE3NTgzMzczMzZ9.EK4WJxpevaL5mblcNTQ8TKdplV6WuAYarxYFv_InWK4
+
+{
+  "statusCode": 200,
+  "message": "success",
+  "data": [
+    {
+      "id": 3,
+      "createdAt": "2025-09-19T02:52:07.804Z",
+      "updatedAt": "2025-09-19T02:52:07.804Z",
+      "full_name": "Eshmat",
+      "email": "eshmat2@gmail.com",
+      "password": "$2b$07$pr.T9kQyJl4RlsnjwuZzoe0YH0XhhtDbQniwX4dDbkdy1u9ST6i9O",
+      "role": "ADMIN"
+    },
+    {
+      "id": 4,
+      "createdAt": "2025-09-19T02:52:20.947Z",
+      "updatedAt": "2025-09-19T02:52:20.947Z",
+      "full_name": "Eshmat",
+      "email": "eshmat3@gmail.com",
+      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU4MjYwNzIwLCJleHAiOjE3NTgzNDcxMjB9.upUWo1p3eppQl_pDobGfDfXg6I1FiavtPAMwr8x5LXU
+      "password": "$2b$07$/fjMQ6Qg77hRxNgbDitZFOXDz..d9CckKIKnmLxFjjDwl66ly73kS",
+      "role": "ADMIN"
+    },
+    {
+      "id": 5,
+      "createdAt": "2025-09-19T02:52:28.572Z",
+      "updatedAt": "2025-09-19T02:52:28.572Z",
+      "full_name": "Eshmat",
+      "email": "eshmat4@gmail.com",
+      "password": "$2b$07$EcMB491TKxLGW3RXuPlqoOJsLyKSY.StgamGRX1ElxAyThO.ZXp9G",
+      "role": "ADMIN"
+    },
+    {
+      "id": 6,
+      "createdAt": "2025-09-19T02:52:43.350Z",
+      "updatedAt": "2025-09-19T03:17:14.917Z",
+      "full_name": "Eshmat5",
+      "email": "eshmat5@gmail.com",
+      "password": "$2b$07$rTbnYUUXawqmYATIw2./eueXaHOGjw/1KWPJriKlEh.Wre5kryV.q",
+      "role": "ADMIN"
+    }
+  ]
+}
+
+
+{
+  "statusCode": 200,
+  "message": "success",
+  "data": {
+    "id": 8,
+    "createdAt": "2025-09-19T03:21:06.129Z",
+    "updatedAt": "2025-09-19T03:21:06.129Z",
+    "full_name": "Toshmat",
+    "email": "toshmat1@gmail.com",
+    "password": "$2b$07$8/NS21BS2ydzhWmYqZkU2OQ6H3ALIcwJvs4vcb1HenlN3PRZvtZjW",
+    "role": "KUTUBXONCHI"
+  }
+}
+Bishmat1
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwicm9sZSI6IktVVFVCWE9OQ0hJIiwiaWF0IjoxNzU4MjU5NTI3LCJleHAiOjE3NTgzNDU5Mjd9.oCkUWH72ZQ66oyQp46UKv6F2j0D7NTG-ciKsYG-Odnk
+
+oquvchi 
+{
+  "email": "gishmat4@gmail.com",
+  "password": "Gishmat123!"
+}
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTcsInJvbGUiOiJPUVVWQ0hJIiwiaWF0IjoxNzU4MjYwNDI4LCJleHAiOjE3NTgzNDY4Mjh9.xbWqwYfbRiZEwbwZjILUYwnYFtsggEgp4lQBGgFQBXQ
+
+{
+  "statusCode": 200,
+  "message": "success",
+  "data": {
+    "id": 13,
+    "createdAt": "2025-09-19T05:30:53.075Z",
+    "updatedAt": "2025-09-19T05:30:53.075Z",
+    "full_name": "gishmat",
+    "email": "gishmat@gmail.com",
+    "password": "$2b$07$Qb10epRN8jjqF3TbhuGRk.gTVNQAOFEVkkJTWYaAfbglkybitMiFm",
+    "role": "OQUVCHI"
+  }
+}
+
+
+
+{
+  "statusCode": 201,
+  "message": "success",
+  "data": {
+    "id": 1,
+    "createdAt": "2025-09-19T05:46:40.139Z",
+    "updatedAt": "2025-09-19T05:46:40.139Z",
+    "title": "OTGAN KUNLAR",
+    "author": "ABDULLA QODIRY",
+    "published_year": 2000,
+    "available": true
+  }
+}
+
+
+{
+  "statusCode": 201,
+  "message": "success",
+  "data": {
+    "id": 2,
+    "createdAt": "2025-09-19T05:47:33.031Z",
+    "updatedAt": "2025-09-19T05:47:33.031Z",
+    "title": "IKKI ESHIK ORASI",
+    "author": "oTKIR HOSHIMOV",
+    "published_year": 2011,
+    "available": true
+  }
+}
+
+
+
+{
+  "statusCode": 200,
+  "message": "success",
+  "data": [
+    {
+      "id": 2,
+      "createdAt": "2025-09-19T05:47:33.031Z",
+      "updatedAt": "2025-09-19T05:47:33.031Z",
+      "title": "IKKI ESHIK ORASI",
+      "author": "oTKIR HOSHIMOV",
+      "published_year": 2011,
+      "available": true
+    },
+    {
+      "id": 1,
+      "createdAt": "2025-09-19T05:46:40.139Z",
+      "updatedAt": "2025-09-19T05:49:41.743Z",
+      "title": "OTGAN KUNLAR IKKINCHI QISM",
+      "author": "ABDULLA QODIRY",
+      "published_year": 2000,
+      "available": true
+    }
+  ]
+}
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTgsInJvbGUiOiJPUVVWQ0hJIiwiaWF0IjoxNzU4MjYxMzI0LCJleHAiOjE3NTgzNDc3MjR9.d0Kivce-Qe58jBIAvMVobpQ2OmYqYmgQoMw44ge4aNc
+{
+  "statusCode": 200,
+  "message": "success",
+  "data": {
+    "id": 18,
+    "createdAt": "2025-09-19T05:54:19.117Z",
+    "updatedAt": "2025-09-19T05:54:19.117Z",
+    "full_name": "gishmat",
+    "email": "gishmat5@gmail.com",
+    "password": "$2b$07$Tb5jhcbLrS6ajA91fvK.K.BcaQaiCgG6lQm4hwrt5DDSq.6INv5nq",
+    "role": "OQUVCHI"
+  }
+}
+
+
+
+
+
+
+{
+  "statusCode": 201,
+  "message": "success",
+  "data": {
+    "id": 1,
+    "createdAt": "2025-09-19T05:57:33.055Z",
+    "updatedAt": "2025-09-19T05:57:33.055Z",
+    "borrow_date": "2025-09-19T05:57:33.055Z",
+    "due_date": "2025-09-26T05:57:33.055Z",
+    "return_date": "2025-09-26T05:57:33.055Z",
+    "overdue": false,
+    "user": {
+      "id": 18,
+      "createdAt": "2025-09-19T05:54:19.117Z",
+      "updatedAt": "2025-09-19T05:54:19.117Z",
+      "full_name": "gishmat",
+      "email": "gishmat5@gmail.com",
+      "password": "$2b$07$Tb5jhcbLrS6ajA91fvK.K.BcaQaiCgG6lQm4hwrt5DDSq.6INv5nq",
+      "role": "OQUVCHI"
+    },
+    "book": {}
+  }
+}

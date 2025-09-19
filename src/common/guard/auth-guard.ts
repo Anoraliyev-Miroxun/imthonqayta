@@ -3,11 +3,13 @@ import {
   ExecutionContext,
   ForbiddenException,
   HttpException,
+  Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { config } from 'src/config/env.config';
 
+@Injectable()
 export class AuthGuard implements CanActivate {
   constructor(private readonly jwt: JwtService) {}
   canActivate(
@@ -27,9 +29,9 @@ export class AuthGuard implements CanActivate {
     }
     
     try {
-        console.log(token)
-        const data = this.jwt.verify(token, { secret:config.token.ACCESS_KEY });
-        console.log(auth)
+  
+        const data = this.jwt.verify(token, { secret:String(config.token.ACCESS_KEY) });
+        
       if (!data) {
         throw new ForbiddenException('token invalid');
       }

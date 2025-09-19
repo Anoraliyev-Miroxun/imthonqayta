@@ -6,14 +6,14 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AsseccRole } from 'src/common/decorator/role-decorator';
 import { Roles } from 'src/common/enum/user-role';
 import { AuthGuard } from 'src/common/guard/auth-guard';
-import { RolesGuard } from 'src/common/guard/role-guard';
+import { RoleGuard } from 'src/common/guard/role-guard';
 
 @ApiTags("Borrow")
 @Controller('borrow')
 export class BorrowController {
   constructor(private readonly borrowService: BorrowService) { }
 
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.OQUVCHI,Roles.SUPERADMIN)
   @Post()
   @ApiBearerAuth()
@@ -21,7 +21,7 @@ export class BorrowController {
     return this.borrowService.createBorrow(createBorrowDto);
   }
 
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.ADMIN,Roles.SUPERADMIN,Roles.KUTUBXONACHI)
   @Get()
   @ApiBearerAuth()
@@ -29,7 +29,7 @@ export class BorrowController {
     return this.borrowService.findAll({relations:{book:true,user:true}});
   }
 
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.ADMIN,Roles.SUPERADMIN,Roles.KUTUBXONACHI)
   @Get(":id")
   @ApiBearerAuth()
@@ -38,7 +38,7 @@ export class BorrowController {
   }
 
 
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.ADMIN,Roles.SUPERADMIN,Roles.KUTUBXONACHI)
   @Patch(':id')
   @ApiBearerAuth()
@@ -46,7 +46,7 @@ export class BorrowController {
     return this.borrowService.updateBorrow(+id, updateBorrowDto);
   }
 
-    @UseGuards(AuthGuard, RolesGuard)
+    @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.ADMIN,Roles.SUPERADMIN,Roles.KUTUBXONACHI)
   @Delete(':id')
   @ApiBearerAuth()

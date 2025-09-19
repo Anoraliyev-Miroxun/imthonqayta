@@ -11,7 +11,7 @@ import  cookieParser from 'cookie-parser';
 export class Application {
 
   static async main() {
-    const port = config.port || 7000;
+    const port = config.port || 5000;
 
     const app = await NestFactory.create(AppModule);
 

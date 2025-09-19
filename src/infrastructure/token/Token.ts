@@ -16,7 +16,9 @@ export class TokenService {
   }
 
   async refreshToken(payload: IToken): Promise<string> {
+    
     return this.jwt.signAsync(payload, {
+    
       secret: config.token.REFRESH_KEY,
       expiresIn: config.token.REFRESH_TIME,
     });
@@ -30,7 +32,7 @@ export class TokenService {
   ): Promise<void> {
     res.cookie(key, value, {
       httpOnly: true,
-      secure: true,
+      secure: false,
       maxAge: Number(time) * 60 * 60 * 1000,
     });
   }

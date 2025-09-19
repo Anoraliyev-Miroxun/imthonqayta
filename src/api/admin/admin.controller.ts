@@ -3,7 +3,7 @@ import { UserService } from './admin.service';
 import { CreateUserDto } from './dto/create-admin.dto';
 import { UpdateUserDto } from './dto/update-admin.dto';
 import { AuthGuard } from 'src/common/guard/auth-guard';
-import { RolesGuard } from 'src/common/guard/role-guard';
+import { RoleGuard } from 'src/common/guard/role-guard';
 import { AsseccRole } from 'src/common/decorator/role-decorator';
 import { Roles } from 'src/common/enum/user-role';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
@@ -16,7 +16,7 @@ import { CookieGetter } from 'src/common/decorator/cookie-parser';
 export class AdminController {
   constructor(
     private readonly UserService: UserService,
-    private readonly authService:AuthService
+    private readonly authService: AuthService
 
   ) { }
 
@@ -35,7 +35,7 @@ export class AdminController {
   })
   @Post('signout')
   signOut(
-    @CookieGetter('userToken') token: string,@Res({ passthrough: true }) res: Response,
+    @CookieGetter('userToken') token: string, @Res({ passthrough: true }) res: Response,
   ) {
     return this.authService.signOut(
       this.UserService.getRepo,
@@ -46,7 +46,7 @@ export class AdminController {
   }
 
 
-@ApiOperation({
+  @ApiOperation({
     summary: 'Singin user',
   })
   @Post('signin')
@@ -60,7 +60,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'admin yaratish superadmin uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN)
   @Post("createA")
   @ApiBearerAuth()
@@ -71,7 +71,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'Hamma adminlarni olip kelish superadmin uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN)
   @Get("getA")
   @ApiBearerAuth()
@@ -82,7 +82,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'id boyicha adminni olip kelish superadmin uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN, "ID")
   @Get(":id")
   @ApiBearerAuth()
@@ -93,7 +93,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'id bilan malumoatni ozgartish adminlarni superadmin va adminlar uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN, "ID")
   @Patch("patchA:id")
   @ApiBearerAuth()
@@ -105,7 +105,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'admin ochirish superadmin uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN)
   @Delete("deleteA/:id")
   @ApiBearerAuth()
@@ -121,7 +121,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'kutubxonachi yaratish superadmin va admin uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN)
   @Post("kutubxonachi")
   @ApiBearerAuth()
@@ -132,8 +132,8 @@ export class AdminController {
   @ApiOperation({
     summary: 'barcha kutubxonachilarni korish superadmin va admin uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
-  @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN)
+  @UseGuards(AuthGuard, RoleGuard)
+  @AsseccRole(Roles.ADMIN, Roles.SUPERADMIN,Roles.ADMIN)
   @Get("kutubxonachi")
   @ApiBearerAuth()
   findAllKutubxonachi() {
@@ -143,7 +143,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'id boyicha malumot korish admin ozi va superadmin admin uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, "ID")
   @Get("kutubxonachi/:id")
   @ApiBearerAuth()
@@ -154,7 +154,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'update ozi va superadmin va admin uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, "ID")
   @Patch("kutubxonachi/:id")
   @ApiBearerAuth()
@@ -165,7 +165,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'ochirsh admin va superadmin uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN)
   @Delete("kutubxonachi/:id")
   @ApiBearerAuth()
@@ -189,7 +189,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'get qilish hamma oquvchilarni superadmin va admin uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, Roles.KUTUBXONACHI)
   @Get("oquvchi")
   @ApiBearerAuth()
@@ -200,7 +200,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'get qilishi id boyicha ozi va admin va superadmin kutubxonachi uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, Roles.KUTUBXONACHI, "ID")
   @Get("oquvchi/:id")
   @ApiBearerAuth()
@@ -212,9 +212,11 @@ export class AdminController {
   @ApiOperation({
     summary: 'update qilish id boyicha admin superadmin kutubxonachi va ozi uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, Roles.KUTUBXONACHI, "ID")
-  @Patch("oquvchi/:id")
+  // @Patch("oquvchi/:id")
+  @Patch("patchA/:id")
+
   @ApiBearerAuth()
   updateOquvchi(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.UserService.updateUser(+id, updateUserDto, Roles.OQUVCHI);
@@ -223,7 +225,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'ochirish admin va superadmin uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN)
   @Delete("oquvchi/:id")
   @ApiBearerAuth()
@@ -237,7 +239,7 @@ export class AdminController {
   @ApiOperation({
     summary: 'oquvchini borrowlarini korish ozi admin superadmin kutubxonachi uchun',
   })
-  @UseGuards(AuthGuard, RolesGuard)
+  @UseGuards(AuthGuard, RoleGuard)
   @AsseccRole(Roles.SUPERADMIN, Roles.ADMIN, Roles.KUTUBXONACHI, "ID")
   @Get("getborrow:id")
   @ApiBearerAuth()

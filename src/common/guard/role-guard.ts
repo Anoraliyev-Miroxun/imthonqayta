@@ -1,26 +1,20 @@
-import {
-  Injectable,
-  CanActivate,
-  ExecutionContext,
-  ForbiddenException,
-} from '@nestjs/common';
+import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { Roles_key } from 'src/common/decorator/role-decorator';
-import { Roles } from '../enum/user-role';
+import { Roles_key } from '../decorator/role-decorator';
 
 @Injectable()
-export class RolesGuard implements CanActivate {
+export class RoleGuard implements CanActivate {
   constructor(private reflector: Reflector) {}
 
   canActivate(context: ExecutionContext): boolean {
     const requiredRoles = this.reflector.getAllAndOverride<string[]>(
       Roles_key,
-      [context.getHandler(), context.getClass()],
+      [context.getHandler(),context.getClass()],
     );
-    const req = context.switchToHttp().getRequest();
+     const req = context.switchToHttp().getRequest();
     if (
       requiredRoles.includes(req.user.role) ||
-      (requiredRoles.includes('ID') && req.user?.id === req.params.id)
+      (requiredRoles.includes('ID') && req.user?.id === +req.params.id)
     ) {
       return true;
     } else {
